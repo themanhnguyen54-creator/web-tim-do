@@ -178,14 +178,17 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F7FA] text-[#0B132B]">
+    <div className="min-h-screen flex flex-col bg-[#F5F7FA] text-[#0B132B] overflow-x-clip">
       {/* 1. Header sticky */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-8">
-          <div className="flex items-center gap-3 min-w-0">
-            <FptLogo size={36} className="shrink-0" />
-            <span className="font-display font-bold text-sm sm:text-base text-[#0B132B] truncate">
-              Cổng Tìm Đồ Thất Lạc – FPT Schools Bắc Giang
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-6">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <FptLogo size={32} className="shrink-0 sm:w-9 sm:h-9" />
+            <span className="font-display font-bold text-xs sm:text-sm md:text-base text-[#0B132B] truncate">
+              <span className="sm:hidden">Tìm Đồ FPT BG</span>
+              <span className="hidden sm:inline">
+                Cổng Tìm Đồ Thất Lạc – FPT Schools Bắc Giang
+              </span>
             </span>
           </div>
 
@@ -229,14 +232,14 @@ export default function App() {
             </button>
           </nav>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <div
               title={
                 session.accountType === 'guest'
                   ? `Tài khoản Khách · ${session.guestRelation || 'Ngoài trường'}`
                   : `${session.fullName} · ${session.className}`
               }
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F5F7FA] border border-slate-200/90 text-xs font-semibold text-[#0B132B] max-w-[180px] sm:max-w-xs"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-full bg-[#F5F7FA] border border-slate-200/90 text-[11px] sm:text-xs font-semibold text-[#0B132B] max-w-[130px] sm:max-w-[210px] md:max-w-xs"
             >
               <i
                 className={`fa-solid shrink-0 ${
@@ -257,7 +260,8 @@ export default function App() {
             <button
               type="button"
               onClick={handleLogout}
-              className="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5"
+              aria-label="Đăng xuất"
+              className="px-2.5 sm:px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5"
             >
               <i className="fa-solid fa-right-from-bracket" />
               <span className="hidden sm:inline">Đăng xuất</span>
@@ -269,8 +273,8 @@ export default function App() {
       <main className="flex-1">
         {/* 2. Hero gradient */}
         <section className="fpt-hero-gradient text-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
-            <div className="max-w-3xl space-y-4">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+            <div className="max-w-3xl space-y-3.5 sm:space-y-4">
               <button
                 type="button"
                 onClick={() => setGasModalOpen(true)}
@@ -282,21 +286,21 @@ export default function App() {
                 </span>
               </button>
 
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold leading-tight tracking-tight text-balance">
+              <h1 className="font-display text-2xl sm:text-4xl lg:text-[42px] font-extrabold leading-tight tracking-tight text-balance">
                 Tìm lại đồ thất lạc nhanh chóng tại FPT Schools Bắc Giang
               </h1>
 
-              <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-2xl">
+              <p className="text-xs sm:text-base text-white/85 leading-relaxed max-w-2xl">
                 Kết nối học sinh và thầy cô trong toàn trường để báo mất, đối chiếu đặc điểm nhận
                 dạng riêng bằng AI và thực hiện Xác minh và Trao trả kèm biên nhận điện tử.
               </p>
 
               {/* 3 CTA buttons */}
-              <div className="pt-2 flex flex-wrap items-center gap-3">
+              <div className="pt-2 grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
                 <button
                   type="button"
                   onClick={() => openCreateModal('lost')}
-                  className="px-5 py-3 rounded-2xl bg-[#F37021] hover:bg-[#D95D14] text-white font-semibold text-sm shadow-md shadow-black/15 transition-all cursor-pointer whitespace-nowrap flex items-center gap-2"
+                  className="w-full sm:w-auto px-5 py-3 rounded-2xl bg-[#F37021] hover:bg-[#D95D14] text-white font-semibold text-sm shadow-md shadow-black/15 transition-all cursor-pointer whitespace-nowrap flex items-center justify-center gap-2"
                 >
                   <i className="fa-solid fa-magnifying-glass" />
                   Tôi mất đồ
@@ -305,7 +309,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => openCreateModal('found')}
-                  className="px-5 py-3 rounded-2xl bg-[#00A651] hover:bg-[#008541] text-white font-semibold text-sm shadow-md shadow-black/15 transition-all cursor-pointer whitespace-nowrap flex items-center gap-2"
+                  className="w-full sm:w-auto px-5 py-3 rounded-2xl bg-[#00A651] hover:bg-[#008541] text-white font-semibold text-sm shadow-md shadow-black/15 transition-all cursor-pointer whitespace-nowrap flex items-center justify-center gap-2"
                 >
                   <i className="fa-solid fa-hand-holding-heart" />
                   Tôi nhặt được đồ
@@ -314,7 +318,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setAiModalOpen(true)}
-                  className="px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-sm backdrop-blur-xs transition-all cursor-pointer whitespace-nowrap flex items-center gap-2"
+                  className="w-full sm:w-auto px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-sm backdrop-blur-xs transition-all cursor-pointer whitespace-nowrap flex items-center justify-center gap-2"
                 >
                   <i className="fa-solid fa-wand-magic-sparkles" />
                   Hỏi trợ lý AI
@@ -325,55 +329,62 @@ export default function App() {
         </section>
 
         {/* Main Content Container */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-7 space-y-6">
+        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 py-5 sm:py-7 space-y-5 sm:space-y-6">
           {/* Workspace Section Switcher */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div
               role="tablist"
               aria-label="Chọn khu vực làm việc"
-              className="inline-flex flex-wrap items-center gap-1.5 p-1 bg-white rounded-2xl border border-slate-200/90 shadow-xs"
+              className="grid grid-cols-3 sm:inline-flex sm:flex-wrap w-full sm:w-auto items-center gap-1 p-1 bg-white rounded-2xl border border-slate-200/90 shadow-xs"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeSection === 'board'}
                 onClick={() => setActiveSection('board')}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 ${
+                className={`px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap flex items-center justify-center gap-1.5 sm:gap-2 ${
                   activeSection === 'board'
                     ? 'bg-[#F37021] text-white shadow-xs'
                     : 'text-slate-600 hover:text-[#0B132B]'
                 }`}
               >
-                <i className="fa-solid fa-grid-2" />
-                Bảng tin Chưa trao trả ({activeCount})
+                <i className="fa-solid fa-grid-2 hidden sm:inline" />
+                <span className="sm:hidden">Chưa trả ({activeCount})</span>
+                <span className="hidden sm:inline">Bảng tin Chưa trao trả ({activeCount})</span>
               </button>
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeSection === 'returned'}
                 onClick={() => setActiveSection('returned')}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 ${
+                className={`px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap flex items-center justify-center gap-1.5 sm:gap-2 ${
                   activeSection === 'returned'
                     ? 'bg-[#00A651] text-white shadow-xs'
                     : 'text-slate-600 hover:text-[#0B132B]'
                 }`}
               >
-                <i className="fa-solid fa-circle-check" />
-                Món đồ đã được trao trả ({returnedCount})
+                <i className="fa-solid fa-circle-check hidden sm:inline" />
+                <span className="sm:hidden">Đã trả ({returnedCount})</span>
+                <span className="hidden sm:inline">
+                  Món đồ đã được trao trả ({returnedCount})
+                </span>
               </button>
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeSection === 'verify'}
                 onClick={() => setActiveSection('verify')}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 ${
+                className={`px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap flex items-center justify-center gap-1.5 sm:gap-2 ${
                   activeSection === 'verify'
                     ? 'bg-[#0B4182] text-white shadow-xs'
                     : 'text-slate-600 hover:text-[#0B132B]'
                 }`}
               >
-                <i className="fa-solid fa-shield-check" />
-                Xác minh và Trao trả ({handovers.length})
+                <i className="fa-solid fa-shield-check hidden sm:inline" />
+                <span className="sm:hidden">Xác minh ({handovers.length})</span>
+                <span className="hidden sm:inline">
+                  Xác minh và Trao trả ({handovers.length})
+                </span>
               </button>
             </div>
           </div>

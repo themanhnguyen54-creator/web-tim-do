@@ -83,16 +83,16 @@ export const QrLabelModal: React.FC<QrLabelModalProps> = ({ item, onClose }) => 
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B132B]/65 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-[#0B132B]/65 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="qr-label-title"
     >
-      <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
-          <div>
+      <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 max-h-[92dvh] flex flex-col overflow-hidden">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100 flex items-center justify-between gap-3 shrink-0">
+          <div className="min-w-0">
             <p className="font-mono text-xs font-bold text-[#0B4182]">#{item.id}</p>
-            <h2 id="qr-label-title" className="text-base font-bold text-[#0B132B]">
+            <h2 id="qr-label-title" className="text-sm sm:text-base font-bold text-[#0B132B] truncate">
               Tem QR Định danh Túi Lưu Kho
             </h2>
           </div>
@@ -100,14 +100,14 @@ export const QrLabelModal: React.FC<QrLabelModalProps> = ({ item, onClose }) => 
             type="button"
             onClick={onClose}
             aria-label="Đóng cửa sổ tem QR"
-            className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer"
+            className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer shrink-0"
           >
             <i className="fa-solid fa-xmark" />
           </button>
         </div>
 
-        <div className="p-6 space-y-4">
-          <div className="rounded-2xl border-2 border-dashed border-slate-300 bg-[#F5F7FA] p-5 flex flex-col sm:flex-row items-center gap-4">
+        <div className="p-4 sm:p-6 overflow-y-auto space-y-4">
+          <div className="rounded-2xl border-2 border-dashed border-slate-300 bg-[#F5F7FA] p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">
             <ItemQrTag itemId={item.id} size={104} />
             <div className="space-y-1 text-center sm:text-left min-w-0">
               <p className="text-[11px] font-bold uppercase tracking-wider text-[#F37021]">
@@ -130,11 +130,11 @@ export const QrLabelModal: React.FC<QrLabelModalProps> = ({ item, onClose }) => 
             trực tiếp lên bề mặt vật dụng) để tránh nhầm lẫn các món đồ giống nhau.
           </p>
 
-          <div className="flex items-center justify-end gap-2.5 pt-2">
+          <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2">
             <button
               type="button"
               onClick={() => window.print()}
-              className="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
+              className="flex-1 sm:flex-none justify-center px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
             >
               <i className="fa-solid fa-print" />
               In nhãn
@@ -142,7 +142,7 @@ export const QrLabelModal: React.FC<QrLabelModalProps> = ({ item, onClose }) => 
             <button
               type="button"
               onClick={handleDownloadSvg}
-              className="px-4 py-2.5 rounded-xl bg-[#0B4182] hover:bg-[#072C59] text-white text-xs font-semibold cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
+              className="flex-1 sm:flex-none justify-center px-4 py-2.5 rounded-xl bg-[#0B4182] hover:bg-[#072C59] text-white text-xs font-semibold cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
             >
               <i className="fa-solid fa-download" />
               Tải tem QR (.SVG)

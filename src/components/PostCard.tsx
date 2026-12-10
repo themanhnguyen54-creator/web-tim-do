@@ -80,8 +80,8 @@ export const PostCard: React.FC<PostCardProps> = ({
         )}
 
         {/* Top badges over soft gradient scrim */}
-        <div className="absolute inset-x-0 top-0 p-3 flex items-center justify-between gap-2 bg-gradient-to-b from-black/35 via-black/10 to-transparent">
-          <div className="flex items-center gap-1.5 min-w-0">
+        <div className="absolute inset-x-0 top-0 p-2.5 sm:p-3 flex flex-wrap items-center justify-between gap-1.5 bg-gradient-to-b from-black/35 via-black/10 to-transparent">
+          <div className="flex flex-wrap items-center gap-1.5 min-w-0">
             {isLost ? (
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold tracking-wide bg-[#FFF1E8] text-[#C8430A] border border-[#F37021]/30 shadow-xs whitespace-nowrap">
                 <i className="fa-solid fa-magnifying-glass text-[10px]" />
@@ -175,8 +175,8 @@ export const PostCard: React.FC<PostCardProps> = ({
         </div>
 
         {/* Author + Action Footer */}
-        <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-          <div className="min-w-0">
+        <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
+          <div className="min-w-0 flex-1 basis-[120px]">
             <p className="text-xs font-semibold text-[#0B132B] truncate">
               {isReturned ? 'Đã ẩn thông tin liên hệ' : item.authorName}
             </p>
@@ -185,7 +185,7 @@ export const PostCard: React.FC<PostCardProps> = ({
             </p>
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0 ml-auto">
             {isOwner && (
               <button
                 type="button"

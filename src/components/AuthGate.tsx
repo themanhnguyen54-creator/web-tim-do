@@ -200,7 +200,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ onAuthenticated }) => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] flex flex-col justify-center items-center px-4 py-10 relative overflow-hidden">
+    <div className="min-h-dvh bg-[#F5F7FA] flex flex-col justify-center items-center px-3 py-6 sm:px-4 sm:py-10 relative overflow-x-clip">
       {/* Subtle architectural background accents */}
       <div
         className="pointer-events-none fixed inset-x-0 top-0 h-72 fpt-hero-gradient opacity-95"
@@ -209,20 +209,20 @@ export const AuthGate: React.FC<AuthGateProps> = ({ onAuthenticated }) => {
 
       <div className="relative z-10 w-full max-w-md bg-white rounded-3xl shadow-xl shadow-[#0B132B]/10 border border-slate-200/80 overflow-hidden">
         {/* Card Header */}
-        <div className="px-6 pt-7 pb-5 border-b border-slate-100 text-center">
+        <div className="px-4 sm:px-6 pt-6 sm:pt-7 pb-4 sm:pb-5 border-b border-slate-100 text-center">
           <div className="inline-flex items-center justify-center mb-3">
             <FptLogo size={48} />
           </div>
           <h1 className="text-xl sm:text-2xl font-bold text-[#0B132B] tracking-tight text-balance">
             Cổng Tìm Đồ Thất Lạc
           </h1>
-          <p className="mt-1 text-sm text-slate-600 font-medium">
+          <p className="mt-1 text-xs sm:text-sm text-slate-600 font-medium">
             FPT Schools Bắc Giang · Lost &amp; Found AI 2026
           </p>
         </div>
 
         {/* Account Type Selector: Học sinh trong trường | Khách ngoài trường */}
-        <div className="px-6 pt-5">
+        <div className="px-4 sm:px-6 pt-4 sm:pt-5">
           <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
             Chọn đối tượng sử dụng
           </p>
@@ -230,13 +230,13 @@ export const AuthGate: React.FC<AuthGateProps> = ({ onAuthenticated }) => {
             <button
               type="button"
               onClick={() => switchAccountType('student')}
-              className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+              className={`p-2.5 sm:p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                 accountType === 'student'
                   ? 'border-[#0B4182] bg-[#0B4182]/5 shadow-xs'
                   : 'border-slate-200 hover:bg-slate-50'
               }`}
             >
-              <div className="flex items-center gap-2 mb-1">
+              <div className="flex items-center gap-1.5 sm:gap-2 mb-1">
                 <i
                   className={`fa-solid fa-user-graduate text-sm ${
                     accountType === 'student' ? 'text-[#0B4182]' : 'text-slate-400'
@@ -252,13 +252,13 @@ export const AuthGate: React.FC<AuthGateProps> = ({ onAuthenticated }) => {
             <button
               type="button"
               onClick={() => switchAccountType('guest')}
-              className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+              className={`p-2.5 sm:p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                 accountType === 'guest'
                   ? 'border-[#00A651] bg-[#E8F8EF]/70 shadow-xs'
                   : 'border-slate-200 hover:bg-slate-50'
               }`}
             >
-              <div className="flex items-center gap-2 mb-1">
+              <div className="flex items-center gap-1.5 sm:gap-2 mb-1">
                 <i
                   className={`fa-solid fa-id-badge text-sm ${
                     accountType === 'guest' ? 'text-[#008541]' : 'text-slate-400'
@@ -275,7 +275,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ onAuthenticated }) => {
 
         {/* Sub-tabs for Student mode */}
         {accountType === 'student' && (
-          <div className="px-6 pt-4">
+          <div className="px-4 sm:px-6 pt-4">
             <div
               className="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-2xl"
               role="tablist"
@@ -286,7 +286,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ onAuthenticated }) => {
                 role="tab"
                 aria-selected={activeTab === 'login'}
                 onClick={() => switchTab('login')}
-                className={`py-2 px-4 text-sm font-semibold rounded-xl transition-all whitespace-nowrap cursor-pointer ${
+                className={`py-2 px-3 sm:px-4 text-sm font-semibold rounded-xl transition-all whitespace-nowrap cursor-pointer ${
                   activeTab === 'login'
                     ? 'bg-white text-[#0B4182] shadow-sm'
                     : 'text-slate-600 hover:text-[#0B132B]'
@@ -299,7 +299,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ onAuthenticated }) => {
                 role="tab"
                 aria-selected={activeTab === 'register'}
                 onClick={() => switchTab('register')}
-                className={`py-2 px-4 text-sm font-semibold rounded-xl transition-all whitespace-nowrap cursor-pointer ${
+                className={`py-2 px-3 sm:px-4 text-sm font-semibold rounded-xl transition-all whitespace-nowrap cursor-pointer ${
                   activeTab === 'register'
                     ? 'bg-white text-[#F37021] shadow-sm'
                     : 'text-slate-600 hover:text-[#0B132B]'
@@ -315,7 +315,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ onAuthenticated }) => {
         {errorMessage && (
           <div
             role="alert"
-            className="mx-6 mt-4 p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-sm"
+            className="mx-4 sm:mx-6 mt-4 p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-sm"
           >
             <div className="flex items-start gap-2.5">
               <i className="fa-solid fa-circle-exclamation mt-0.5 text-red-600 shrink-0" />
@@ -337,7 +337,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ onAuthenticated }) => {
         )}
 
         {/* Form Body */}
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           {accountType === 'guest' ? (
             <form onSubmit={handleGuestSubmit} className="space-y-3.5">
               <div className="rounded-2xl bg-[#E8F8EF]/70 border border-[#00A651]/25 px-3.5 py-2.5 text-xs text-slate-700 leading-relaxed">

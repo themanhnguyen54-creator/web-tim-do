@@ -119,23 +119,23 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B132B]/60 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-[#0B132B]/60 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="ai-assistant-title"
     >
-      <div className="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 h-[85vh] max-h-[680px] flex flex-col overflow-hidden">
+      <div className="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 h-[92dvh] sm:h-[85dvh] max-h-[700px] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="px-6 py-4 fpt-hero-gradient text-white flex items-center justify-between gap-4">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 fpt-hero-gradient text-white flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
-              <i className="fa-solid fa-robot text-lg" />
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+              <i className="fa-solid fa-robot text-base sm:text-lg" />
             </div>
             <div className="min-w-0">
-              <h2 id="ai-assistant-title" className="text-base font-bold truncate">
+              <h2 id="ai-assistant-title" className="text-sm sm:text-base font-bold truncate">
                 Trợ lý AI Tìm Đồ · FPT Schools Bắc Giang
               </h2>
-              <p className="text-xs text-white/80 truncate">
+              <p className="text-[11px] sm:text-xs text-white/80 truncate">
                 Đối chiếu thông minh theo đặc điểm nhận dạng &amp; khu vực
               </p>
             </div>
@@ -151,14 +151,14 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({
         </div>
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-[#F5F7FA]">
+        <div className="flex-1 overflow-y-auto p-3.5 sm:p-5 space-y-3.5 sm:space-y-4 bg-[#F5F7FA]">
           {messages.map((msg, idx) => (
             <div
               key={idx}
               className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
             >
               <div
-                className={`max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                className={`max-w-[92%] sm:max-w-[88%] rounded-2xl px-3.5 py-2.5 sm:px-4 sm:py-3 text-sm leading-relaxed ${
                   msg.role === 'user'
                     ? 'bg-[#0B4182] text-white'
                     : 'bg-white border border-slate-200 text-[#0B132B] shadow-xs'
@@ -242,7 +242,7 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({
         </div>
 
         {/* Starter questions + Input */}
-        <div className="p-4 bg-white border-t border-slate-200 space-y-3">
+        <div className="p-3 sm:p-4 bg-white border-t border-slate-200 space-y-2.5 sm:space-y-3 shrink-0">
           {messages.length <= 2 && (
             <div className="flex flex-wrap gap-1.5">
               {STARTER_QUESTIONS.map((q) => (
@@ -266,12 +266,12 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({
               onChange={(e) => setInput(e.target.value)}
               placeholder="Mô tả món đồ, màu sắc, khu vực hoặc đặt câu hỏi..."
               disabled={loading}
-              className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 bg-[#F5F7FA] focus:bg-white focus:border-[#0B4182] outline-none text-sm"
+              className="flex-1 min-w-0 px-3.5 sm:px-4 py-2.5 rounded-xl border border-slate-200 bg-[#F5F7FA] focus:bg-white focus:border-[#0B4182] outline-none text-sm"
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
-              className="px-4 py-2.5 rounded-xl bg-[#F37021] hover:bg-[#D95D14] disabled:opacity-50 text-white text-sm font-semibold transition-colors cursor-pointer shrink-0 flex items-center gap-1.5 whitespace-nowrap"
+              className="px-3.5 sm:px-4 py-2.5 rounded-xl bg-[#F37021] hover:bg-[#D95D14] disabled:opacity-50 text-white text-sm font-semibold transition-colors cursor-pointer shrink-0 flex items-center gap-1.5 whitespace-nowrap"
             >
               <i className="fa-solid fa-paper-plane" />
               Gửi

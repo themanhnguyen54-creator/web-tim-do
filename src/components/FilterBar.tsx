@@ -38,10 +38,10 @@ export const FilterBar: React.FC<FilterBarProps> = ({
       aria-label="Tìm kiếm và lọc đồ thất lạc"
       className="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-4 sm:p-5 space-y-4"
     >
-      {/* Search + 4 Filters */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
+      {/* Search + 4 Filters (Responsive Mobile -> Tablet -> Desktop) */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-12 gap-2.5 sm:gap-3">
         {/* Keyword Search */}
-        <div className="md:col-span-4 relative">
+        <div className="col-span-2 sm:col-span-4 lg:col-span-4 relative">
           <i className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm" />
           <input
             type="search"
@@ -54,14 +54,14 @@ export const FilterBar: React.FC<FilterBarProps> = ({
         </div>
 
         {/* Filter 1: Loại */}
-        <div className="md:col-span-2">
+        <div className="col-span-1 lg:col-span-2">
           <select
             aria-label="Lọc theo loại tin"
             value={filters.type}
             onChange={(e) =>
               onChange({ ...filters, type: e.target.value as FilterState['type'] })
             }
-            className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-[#F5F7FA] focus:bg-white focus:border-[#0B4182] outline-none text-sm font-medium text-[#0B132B] cursor-pointer"
+            className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-[#F5F7FA] focus:bg-white focus:border-[#0B4182] outline-none text-xs sm:text-sm font-medium text-[#0B132B] cursor-pointer"
           >
             <option value="all">Loại: Tất cả</option>
             <option value="lost">Báo mất</option>
@@ -70,12 +70,12 @@ export const FilterBar: React.FC<FilterBarProps> = ({
         </div>
 
         {/* Filter 2: Phân loại */}
-        <div className="md:col-span-2">
+        <div className="col-span-1 lg:col-span-2">
           <select
             aria-label="Lọc theo phân loại"
             value={filters.category}
             onChange={(e) => onChange({ ...filters, category: e.target.value })}
-            className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-[#F5F7FA] focus:bg-white focus:border-[#0B4182] outline-none text-sm font-medium text-[#0B132B] cursor-pointer"
+            className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-[#F5F7FA] focus:bg-white focus:border-[#0B4182] outline-none text-xs sm:text-sm font-medium text-[#0B132B] cursor-pointer"
           >
             <option value="all">Phân loại: Tất cả</option>
             {ITEM_CATEGORIES.map((cat) => (
@@ -87,12 +87,12 @@ export const FilterBar: React.FC<FilterBarProps> = ({
         </div>
 
         {/* Filter 3: Khu vực */}
-        <div className="md:col-span-2">
+        <div className="col-span-1 lg:col-span-2">
           <select
             aria-label="Lọc theo khu vực"
             value={filters.location}
             onChange={(e) => onChange({ ...filters, location: e.target.value })}
-            className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-[#F5F7FA] focus:bg-white focus:border-[#0B4182] outline-none text-sm font-medium text-[#0B132B] cursor-pointer"
+            className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-[#F5F7FA] focus:bg-white focus:border-[#0B4182] outline-none text-xs sm:text-sm font-medium text-[#0B132B] cursor-pointer"
           >
             <option value="all">Khu vực: Tất cả</option>
             {CAMPUS_LOCATIONS.map((loc) => (
@@ -104,18 +104,18 @@ export const FilterBar: React.FC<FilterBarProps> = ({
         </div>
 
         {/* Filter 4: Trạng thái */}
-        <div className="md:col-span-2">
+        <div className="col-span-1 lg:col-span-2">
           <select
             aria-label="Lọc theo trạng thái"
             value={filters.status}
             onChange={(e) =>
               onChange({ ...filters, status: e.target.value as FilterState['status'] })
             }
-            className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-[#F5F7FA] focus:bg-white focus:border-[#0B4182] outline-none text-sm font-medium text-[#0B132B] cursor-pointer"
+            className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-[#F5F7FA] focus:bg-white focus:border-[#0B4182] outline-none text-xs sm:text-sm font-medium text-[#0B132B] cursor-pointer"
           >
-            <option value="searching">Chưa trao trả (Đang tìm)</option>
+            <option value="searching">Chưa trao trả</option>
             <option value="all">Trạng thái: Tất cả</option>
-            <option value="returned">Đã trao trả (Đã ẩn)</option>
+            <option value="returned">Đã trao trả</option>
           </select>
         </div>
       </div>

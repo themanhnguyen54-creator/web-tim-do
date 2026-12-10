@@ -38,14 +38,14 @@ export const ContactModal: React.FC<ContactModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B132B]/60 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-[#0B132B]/60 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="contact-modal-title"
     >
-      <div className="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
+      <div className="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 overflow-hidden max-h-[92dvh] flex flex-col">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-4">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <span
               className={`px-2.5 py-1 rounded-full text-xs font-bold whitespace-nowrap ${
@@ -58,7 +58,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
             </span>
             <h2
               id="contact-modal-title"
-              className="text-base font-bold text-[#0B132B] truncate"
+              className="text-sm sm:text-base font-bold text-[#0B132B] truncate"
             >
               Chi tiết &amp; Liên hệ
             </h2>
@@ -74,7 +74,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
         </div>
 
         {/* Body */}
-        <div className="p-6 overflow-y-auto space-y-4">
+        <div className="p-4 sm:p-6 overflow-y-auto space-y-4">
           {isReturned ? (
             <div className="rounded-2xl bg-slate-100 border border-slate-200 p-5 text-center space-y-2">
               <i className="fa-solid fa-eye-slash text-2xl text-slate-400" />
@@ -170,16 +170,16 @@ export const ContactModal: React.FC<ContactModalProps> = ({
               ) : (
                 /* Poster Contact Card */
                 <div className="rounded-2xl border border-slate-200 p-4 space-y-3">
-                  <div className="flex items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2.5">
                     <div>
                       <p className="text-xs text-slate-500">Người đăng tin</p>
                       <p className="text-sm font-bold text-[#0B132B]">{item.authorName}</p>
                       <p className="text-xs text-slate-600">
-                        {item.authorRole} · Mã HS:{' '}
+                        {item.authorRole} · Mã:{' '}
                         <span className="font-mono">{item.authorId}</span>
                       </p>
                     </div>
-                    <div className="text-right">
+                    <div className="text-left sm:text-right">
                       <p className="text-xs text-slate-500">SĐT / Zalo</p>
                       <p className="text-base font-bold text-[#0B4182] tabular-nums">
                         {item.authorPhone}
@@ -243,7 +243,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
           )}
 
           {isOwner && (
-            <div className="pt-1 flex items-center justify-between gap-3 rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3">
+            <div className="pt-1 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3">
               <span className="text-xs font-medium text-slate-700">
                 Đây là bài đăng của bạn
               </span>

@@ -177,16 +177,16 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B132B]/60 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-[#0B132B]/60 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="create-post-title"
     >
-      <div className="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 max-h-[92vh] flex flex-col overflow-hidden">
+      <div className="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 max-h-[94dvh] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-4">
-          <div>
-            <h2 id="create-post-title" className="text-lg font-bold text-[#0B132B]">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100 flex items-center justify-between gap-3 shrink-0">
+          <div className="min-w-0">
+            <h2 id="create-post-title" className="text-base sm:text-lg font-bold text-[#0B132B]">
               Đăng tin Tìm Đồ Thất Lạc
             </h2>
             <p className="text-xs text-slate-500">
@@ -204,7 +204,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
         </div>
 
         {/* Scrollable body */}
-        <form onSubmit={handleFormSubmit} className="p-6 overflow-y-auto space-y-4">
+        <form onSubmit={handleFormSubmit} className="p-4 sm:p-6 overflow-y-auto space-y-4">
           {/* 2 Tabs: Báo mất | Nhặt được */}
           <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-2xl">
             <button
@@ -213,7 +213,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 setPostType('lost');
                 setCabinetCode('Chưa nhập kho (Người đăng giữ)');
               }}
-              className={`py-2.5 px-4 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap ${
+              className={`py-2.5 px-2.5 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap ${
                 postType === 'lost'
                   ? 'bg-[#F37021] text-white shadow-sm'
                   : 'text-slate-600 hover:text-[#0B132B]'
@@ -230,7 +230,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                   setCabinetCode(CABINET_SLOTS[0]);
                 }
               }}
-              className={`py-2.5 px-4 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap ${
+              className={`py-2.5 px-2.5 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap ${
                 postType === 'found'
                   ? 'bg-[#00A651] text-white shadow-sm'
                   : 'text-slate-600 hover:text-[#0B132B]'
@@ -478,7 +478,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
 
           {/* Ảnh (Upload nén Canvas <= 800px JPEG 0.7 hoặc URL) */}
           <div className="space-y-2">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-semibold text-[#0B132B]">
                 Ảnh minh họa (tự động nén tối đa 800px)
               </span>
@@ -650,7 +650,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
           </div>
 
           {/* Actions */}
-          <div className="pt-2 flex items-center justify-end gap-3">
+          <div className="pt-2 flex flex-wrap items-center justify-end gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={onClose}
@@ -661,7 +661,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             <button
               type="submit"
               disabled={submitting || compressing}
-              className={`px-5 py-2.5 rounded-xl text-white text-sm font-semibold shadow-sm transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-60 ${
+              className={`flex-1 sm:flex-none justify-center px-5 py-2.5 rounded-xl text-white text-sm font-semibold shadow-sm transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-60 whitespace-nowrap ${
                 postType === 'lost'
                   ? 'bg-[#F37021] hover:bg-[#D95D14]'
                   : 'bg-[#00A651] hover:bg-[#008541]'

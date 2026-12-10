@@ -206,14 +206,14 @@ export const VerificationHandoverModal: React.FC<VerificationHandoverModalProps>
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#0B132B]/65 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-[#0B132B]/65 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="verify-handover-title"
     >
-      <div className="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 max-h-[94vh] flex flex-col overflow-hidden">
+      <div className="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 max-h-[94dvh] flex flex-col overflow-hidden">
         {/* Top Header */}
-        <div className="px-5 sm:px-6 py-4 border-b border-slate-200 bg-[#F5F7FA] flex items-center justify-between gap-4">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-200 bg-[#F5F7FA] flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <ItemQrTag itemId={item.id} size={46} />
             <div className="min-w-0">
@@ -251,13 +251,13 @@ export const VerificationHandoverModal: React.FC<VerificationHandoverModalProps>
         </div>
 
         {/* Percentage Match Meter */}
-        <div className="px-5 sm:px-6 py-3.5 bg-white border-b border-slate-100 space-y-2">
-          <div className="flex items-center justify-between gap-3">
+        <div className="px-4 sm:px-6 py-3 bg-white border-b border-slate-100 space-y-2 shrink-0">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-semibold text-slate-600">
               Tỷ lệ trùng khớp thông tin do AI đối chiếu (Ngưỡng ≥ {requiredPercent}%)
             </span>
             <span
-              className={`text-lg font-extrabold tabular-nums ${
+              className={`text-base sm:text-lg font-extrabold tabular-nums whitespace-nowrap ${
                 matchResult === null
                   ? 'text-slate-400'
                   : matchPercent >= requiredPercent
@@ -286,7 +286,7 @@ export const VerificationHandoverModal: React.FC<VerificationHandoverModalProps>
         </div>
 
         {/* Form Body */}
-        <form onSubmit={handleSubmitHandover} className="p-5 sm:p-6 overflow-y-auto space-y-5">
+        <form onSubmit={handleSubmitHandover} className="p-4 sm:p-6 overflow-y-auto space-y-4 sm:space-y-5">
           {/* 1. Viết mô tả đối chiếu */}
           <section className="rounded-2xl border border-slate-200 p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -316,7 +316,7 @@ export const VerificationHandoverModal: React.FC<VerificationHandoverModalProps>
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#F5F7FA] focus:bg-white focus:border-[#0B4182] outline-none text-sm resize-y"
             />
 
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
               <span className="text-[11px] text-slate-500">
                 Ngưỡng trao trả an toàn:{' '}
                 <strong>
@@ -327,7 +327,7 @@ export const VerificationHandoverModal: React.FC<VerificationHandoverModalProps>
                 type="button"
                 disabled={aiLoading || !claimantDescription.trim()}
                 onClick={() => void handleRunAiMatch()}
-                className="px-4 py-2.5 rounded-xl bg-[#0B4182] hover:bg-[#072C59] disabled:opacity-50 text-white text-xs font-semibold flex items-center gap-2 cursor-pointer whitespace-nowrap"
+                className="w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl bg-[#0B4182] hover:bg-[#072C59] disabled:opacity-50 text-white text-xs font-semibold flex items-center gap-2 cursor-pointer whitespace-nowrap"
               >
                 {aiLoading ? (
                   <>
@@ -593,7 +593,7 @@ export const VerificationHandoverModal: React.FC<VerificationHandoverModalProps>
             <p className="text-xs text-slate-500">
               Hoàn tất sẽ chuyển trạng thái ĐÃ TRAO TRẢ và tự động ẩn tin khỏi bảng tin mặc định.
             </p>
-            <div className="flex items-center gap-2.5">
+            <div className="w-full sm:w-auto flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={onClose}
@@ -603,7 +603,7 @@ export const VerificationHandoverModal: React.FC<VerificationHandoverModalProps>
               </button>
               <button
                 type="submit"
-                className={`px-5 py-2.5 rounded-xl text-xs font-semibold text-white shadow-sm transition-colors cursor-pointer whitespace-nowrap flex items-center gap-2 ${
+                className={`flex-1 sm:flex-none justify-center px-4 sm:px-5 py-2.5 rounded-xl text-xs font-semibold text-white shadow-sm transition-colors cursor-pointer whitespace-nowrap flex items-center gap-2 ${
                   canHandover
                     ? 'bg-[#00A651] hover:bg-[#008541]'
                     : 'bg-slate-400 hover:bg-slate-500'

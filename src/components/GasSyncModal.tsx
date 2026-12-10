@@ -32,27 +32,27 @@ export const GasSyncModal: React.FC<GasSyncModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B132B]/60 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-[#0B132B]/60 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="gas-sync-title"
     >
-      <div className="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-          <h2 id="gas-sync-title" className="text-base font-bold text-[#0B132B]">
+      <div className="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 max-h-[92dvh] flex flex-col overflow-hidden">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100 flex items-center justify-between gap-3 shrink-0">
+          <h2 id="gas-sync-title" className="text-sm sm:text-base font-bold text-[#0B132B] truncate">
             Cấu hình Đồng bộ Google Apps Script
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Đóng"
-            className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer"
+            className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer shrink-0"
           >
             <i className="fa-solid fa-xmark" />
           </button>
         </div>
 
-        <form onSubmit={handleSave} className="p-6 space-y-4">
+        <form onSubmit={handleSave} className="p-4 sm:p-6 overflow-y-auto space-y-4">
           <p className="text-xs text-slate-600 leading-relaxed">
             Dán URL <strong>Google Apps Script Web App</strong> (<code>.../exec</code>) để đồng bộ
             tài khoản và bảng tin trực tiếp lên Google Sheets của nhà trường. Khi để trống, hệ

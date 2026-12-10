@@ -103,19 +103,19 @@ export const SmartCrossMatchModal: React.FC<SmartCrossMatchModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B132B]/65 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-[#0B132B]/65 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="smart-cross-match-title"
     >
-      <div className="bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-slate-200 max-h-[90vh] flex flex-col overflow-hidden">
+      <div className="bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-slate-200 max-h-[92dvh] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="px-6 py-4 fpt-hero-gradient text-white flex items-center justify-between gap-4">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 fpt-hero-gradient text-white flex items-center justify-between gap-3 shrink-0">
           <div className="min-w-0">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-white/80">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-white/80 truncate">
               AI Ghép cặp Tự động · {isLost ? 'BÁO MẤT → NHẶT ĐƯỢC' : 'NHẶT ĐƯỢC → BÁO MẤT'}
             </p>
-            <h2 id="smart-cross-match-title" className="text-base font-bold truncate">
+            <h2 id="smart-cross-match-title" className="text-sm sm:text-base font-bold truncate">
               Đối chiếu tin khớp cho: {targetItem.title}
             </h2>
           </div>
@@ -130,7 +130,7 @@ export const SmartCrossMatchModal: React.FC<SmartCrossMatchModalProps> = ({
         </div>
 
         {/* Body */}
-        <div className="p-6 overflow-y-auto space-y-4">
+        <div className="p-4 sm:p-6 overflow-y-auto space-y-4">
           <div className="rounded-2xl bg-[#F5F7FA] border border-slate-200/80 p-3.5 text-xs">
             <p className="font-bold text-[#0B132B]">
               Tin gốc #{targetItem.id} · {targetItem.location}

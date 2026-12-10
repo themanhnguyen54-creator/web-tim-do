@@ -186,8 +186,8 @@ export const ReturnedItemsView: React.FC<ReturnedItemsViewProps> = ({
         </div>
 
         {/* Search & Filter within Returned Items */}
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-2 border-t border-slate-100">
-          <div className="sm:col-span-6 relative">
+        <div className="grid grid-cols-2 sm:grid-cols-12 gap-2.5 sm:gap-3 pt-2 border-t border-slate-100">
+          <div className="col-span-2 sm:col-span-6 relative">
             <i className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm" />
             <input
               type="search"
@@ -198,24 +198,24 @@ export const ReturnedItemsView: React.FC<ReturnedItemsViewProps> = ({
               className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-[#F5F7FA] focus:bg-white focus:border-[#00A651] outline-none text-sm"
             />
           </div>
-          <div className="sm:col-span-3">
+          <div className="col-span-1 sm:col-span-3">
             <select
               aria-label="Lọc theo loại tin đã trao trả"
               value={typeFilter}
               onChange={(e) => setTypeFilter(e.target.value as 'all' | 'lost' | 'found')}
-              className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-[#F5F7FA] focus:bg-white text-sm font-medium text-[#0B132B] cursor-pointer outline-none"
+              className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-[#F5F7FA] focus:bg-white text-xs sm:text-sm font-medium text-[#0B132B] cursor-pointer outline-none"
             >
               <option value="all">Loại: Tất cả</option>
               <option value="found">Nhặt được → Trả chủ</option>
-              <option value="lost">Báo mất → Đã tìm lại</option>
+              <option value="lost">Báo mất → Tìm lại</option>
             </select>
           </div>
-          <div className="sm:col-span-3">
+          <div className="col-span-1 sm:col-span-3">
             <select
               aria-label="Lọc theo phân loại đồ đã trao trả"
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-[#F5F7FA] focus:bg-white text-sm font-medium text-[#0B132B] cursor-pointer outline-none"
+              className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-[#F5F7FA] focus:bg-white text-xs sm:text-sm font-medium text-[#0B132B] cursor-pointer outline-none"
             >
               <option value="all">Phân loại: Tất cả</option>
               {ITEM_CATEGORIES.map((cat) => (
@@ -398,12 +398,12 @@ export const ReturnedItemsView: React.FC<ReturnedItemsViewProps> = ({
       {/* Receipt Inspection Modal */}
       {selectedReceipt && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B132B]/60 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-[#0B132B]/60 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
         >
-          <div className="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
-            <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+          <div className="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 max-h-[92dvh] flex flex-col overflow-hidden">
+            <div className="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
               <div>
                 <p className="font-mono text-xs font-bold text-[#0B4182]">{selectedReceipt.id}</p>
                 <h3 className="text-base font-bold text-[#0B132B]">
@@ -420,8 +420,8 @@ export const ReturnedItemsView: React.FC<ReturnedItemsViewProps> = ({
               </button>
             </div>
 
-            <div className="p-6 space-y-3 text-xs">
-              <div className="grid grid-cols-2 gap-3 rounded-2xl bg-[#F5F7FA] p-3.5">
+            <div className="p-5 sm:p-6 space-y-3 text-xs overflow-y-auto">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-2xl bg-[#F5F7FA] p-3.5">
                 <div>
                   <span className="text-slate-500 block">Món đồ (Item ID)</span>
                   <span className="font-bold text-[#0B132B]">
