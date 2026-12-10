@@ -1,0 +1,6 @@
+{
+  "name": "Cổng Tìm Đồ Thất Lạc – FPT Schools Bắc Giang | Lost & Found AI 2026",
+  "description": "Cổng thông tin tìm đồ thất lạc thông minh dành cho học sinh và giáo viên FPT Schools Bắc Giang.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
